@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C4: Chemical Changes End of Unit Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sticky-header { position: sticky; top: 0; z-index: 50; }
+        .input-box { 
+            width: 100%; 
+            min-height: 120px; 
+            padding: 12px; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 8px; 
+            margin-top: 8px;
+            transition: border-color 0.2s;
+        }
+        .input-box:focus { border-color: #3b82f6; outline: none; }
+        .short-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .feedback-visible { display: block !important; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-20">
+
+    <!-- Header & Timer -->
+    <header class="sticky-header bg-white shadow-md p-4 mb-6">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-slate-800">C4: Chemical Changes End of Unit Assessment</h1>
+            <div id="timer-container" class="flex items-center space-x-2 bg-slate-100 px-4 py-2 rounded-full border border-slate-200">
+                <span class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Time Remaining:</span>
+                <span id="timer" class="text-xl font-mono font-bold text-blue-600">30:00</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4">
+        
+        <!-- Introduction -->
+        <section class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8 rounded-r-lg">
+            <p class="text-blue-800 text-sm">
+                <strong>Instructions:</strong> Complete all 5 questions. This is a timed assessment (30 minutes). Your answers are automatically marked upon submission. Ensure numerical answers are simplified values.
+            </p>
+        </section>
+
+        <form id="worksheet-form" onsubmit="return false;">
+            <!-- Q1 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm mb-6 border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-bold text-slate-800">Q1: Preparation of Copper Sulphate</h2>
+                    <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">6 MARKS</span>
+                </div>
+                <p class="text-slate-600 mb-4">Describe and explain a laboratory method used to prepare copper sulphate crystals from an insoluble base. Include reactants, key steps, purification, and one safety precaution.</p>
+                <textarea id="q1" class="input-box" placeholder="Reactants, steps, crystals, safety..."></textarea>
+                <div id="feedback-q1" class="mt-4 hidden p-3 rounded text-sm"></div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm mb-6 border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-bold text-slate-800">Q2: The Chlor-Alkali Process</h2>
+                    <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">6 MARKS</span>
+                </div>
+                <p class="text-slate-600 mb-4">Explain how the electrolysis of brine produces hydrogen and chlorine. Include products at each electrode, half-equations, and gas tests.</p>
+                <textarea id="q2" class="input-box" placeholder="Products, anode/cathode reactions, and tests..."></textarea>
+                <div id="feedback-q2" class="mt-4 hidden p-3 rounded text-sm"></div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm mb-6 border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-bold text-slate-800">Q3: Aluminium Extraction</h2>
+                    <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">6 MARKS</span>
+                </div>
+                <p class="text-slate-600 mb-2">Equation: Al<sup>3+</sup> + 3e<sup>-</sup> &rarr; Al. Batch produces 540g of Al (A<sub>r</sub>: Al = 27).</p>
+                
+                <div class="space-y-4 mt-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700">a. Moles of aluminium produced:</label>
+                        <input type="number" id="q3a" class="short-input" step="any" placeholder="Value only...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700">b. Moles of electrons required:</label>
+                        <input type="number" id="q3b" class="short-input" step="any" placeholder="Value only...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700">c. Why is large amount of electricity needed?</label>
+                        <textarea id="q3c" class="input-box !min-h-[80px]" placeholder="Explain energy requirements..."></textarea>
+                    </div>
+                </div>
+                <div id="feedback-q3" class="mt-4 hidden p-3 rounded text-sm"></div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm mb-6 border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-bold text-slate-800">Q4: Titration Analysis</h2>
+                    <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">6 MARKS</span>
+                </div>
+                <p class="text-slate-600 text-sm mb-2">25.0 cm<sup>3</sup> H<sub>2</sub>SO<sub>4</sub> neutralised by 0.100 mol dm<sup>-3</sup> NaOH.</p>
+                <p class="text-slate-600 text-sm mb-2 italic">H<sub>2</sub>SO<sub>4</sub> + 2NaOH &rarr; Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O</p>
+                <p class="text-slate-600 text-sm mb-4 italic font-semibold">Titres: 30.30cm<sup>3</sup>, 29.50cm<sup>3</sup>, 30.10cm<sup>3</sup>, 29.40cm<sup>3</sup>, 29.10cm<sup>3</sup>.</p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700">a. Mean titre (using concordant results &le; 0.10cm<sup>3</sup>):</label>
+                        <input type="number" id="q4a" class="short-input" step="any" placeholder="e.g. 29.45">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700">b. Concentration of H<sub>2</sub>SO<sub>4</sub> (mol dm<sup>-3</sup>):</label>
+                        <input type="number" id="q4b" class="short-input" step="any" placeholder="Resulting concentration...">
+                    </div>
+                </div>
+                <div id="feedback-q4" class="mt-4 hidden p-3 rounded text-sm"></div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="bg-white p-6 rounded-xl shadow-sm mb-6 border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-bold text-slate-800">Q5: The Blast Furnace</h2>
+                    <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">6 MARKS</span>
+                </div>
+                <p class="text-slate-600 mb-4">Explain iron extraction from haematite. Include: roles of C/CO, reduction equations, limestone, and slag formation.</p>
+                <textarea id="q5" class="input-box" placeholder="Coke, carbon monoxide, equations, slag..."></textarea>
+                <div id="feedback-q5" class="mt-4 hidden p-3 rounded text-sm"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex flex-col items-center mt-10">
+                <button type="button" id="submit-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-xl shadow-lg transition transform hover:scale-105 active:scale-95">
+                    Submit Worksheet
+                </button>
+                <p id="submission-status" class="text-slate-500 text-sm mt-4">Calculations will be verified instantly.</p>
+            </div>
+        </form>
+
+        <!-- Results Display -->
+        <div id="results-card" class="hidden mt-10 bg-white p-8 rounded-2xl shadow-2xl border-t-8 border-blue-600">
+            <h2 class="text-3xl font-extrabold text-slate-800 mb-6 text-center">Worksheet Results</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-center">
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Score</p>
+                    <p id="res-score" class="text-4xl font-black text-slate-800">0/30</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Percentage</p>
+                    <p id="res-percent" class="text-4xl font-black text-blue-600">0%</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Grade</p>
+                    <p id="res-grade" class="text-4xl font-black text-emerald-600">U</p>
+                </div>
+            </div>
+            <div id="examiner-summary" class="bg-slate-900 text-slate-100 p-8 rounded-2xl text-sm leading-relaxed overflow-hidden">
+                <!-- Global Feedback Injector -->
+            </div>
+            <div class="text-center mt-8">
+                <button onclick="window.location.reload()" class="bg-slate-200 text-slate-700 font-bold py-2 px-6 rounded-lg hover:bg-slate-300 transition">Retake Assessment</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // CONFIG & STATE
+        const TOTAL_MARKS = 30;
+        let timeLeft = 30 * 60;
+        let timerInterval;
+        let isSubmitted = false;
+
+        // UI REFS
+        const timerEl = document.getElementById('timer');
+        const submitBtn = document.getElementById('submit-btn');
+        const resultsCard = document.getElementById('results-card');
+
+        // TIMER START
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                timerEl.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                if (timeLeft <= 300) timerEl.className = 'text-xl font-mono font-bold text-red-600 animate-pulse';
+                if (timeLeft <= 0) { clearInterval(timerInterval); handleSubmission(); }
+                timeLeft--;
+            }, 1000);
+        }
+
+        // MARKING ENGINE
+        function checkKeywords(text, keywords) {
+            if (!text || text.trim().length === 0) return 0;
+            let found = 0;
+            const content = text.toLowerCase();
+            keywords.forEach(group => {
+                if (Array.isArray(group)) {
+                    if (group.some(kw => content.includes(kw.toLowerCase()))) found++;
+                } else {
+                    if (content.includes(group.toLowerCase())) found++;
+                }
+            });
+            return found;
+        }
+
+        function getGrade(percent) {
+            if (percent < 10) return 'U';
+            if (percent < 20) return 'Grade 1';
+            if (percent < 30) return 'Grade 2';
+            if (percent < 40) return 'Grade 3';
+            if (percent < 45) return 'Grade 4';
+            if (percent < 50) return 'Grade 5';
+            if (percent < 60) return 'Grade 6';
+            if (percent < 70) return 'Grade 7';
+            if (percent < 75) return 'Grade 8';
+            return 'Grade 9';
+        }
+
+        function handleSubmission() {
+            if (isSubmitted) return;
+            isSubmitted = true;
+            clearInterval(timerInterval);
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = "Assessment Completed";
+            submitBtn.className = "bg-slate-400 text-white font-bold py-4 px-12 rounded-xl cursor-not-allowed";
+
+            let totalPoints = 0;
+            const feedbackArr = [];
+
+            // Q1 MARKING
+            const q1Val = document.getElementById('q1').value;
+            const q1Keys = [['copper oxide', 'cuo'], ['sulfuric acid', 'sulphuric acid', 'h2so4'], 'excess', ['filter', 'filtrate', 'filtration'], ['evaporate', 'heating', 'heat'], ['crystallise', 'crystallization', 'crystals'], 'goggles'];
+            let q1Score = Math.min(6, checkKeywords(q1Val, q1Keys));
+            totalPoints += q1Score;
+            feedbackArr.push({ id: 'q1', score: q1Score, max: 6, msg: q1Score >= 5 ? "Excellent methodology." : "Remember to mention adding base in excess and the filtration step." });
+
+            // Q2 MARKING
+            const q2Val = document.getElementById('q2').value;
+            const q2Keys = ['hydrogen', 'chlorine', 'cathode', 'anode', ['2h+', 'h+'], ['2cl-', 'cl-'], 'pop', 'bleach'];
+            let q2Raw = checkKeywords(q2Val, q2Keys);
+            let q2Score = q2Val.trim() === "" ? 0 : Math.min(6, Math.ceil(q2Raw * 0.75));
+            totalPoints += q2Score;
+            feedbackArr.push({ id: 'q2', score: q2Score, max: 6, msg: q2Score >= 4 ? "Good understanding of electrolysis." : "Identify ions at each electrode and include gas tests." });
+
+            // Q3 MARKING
+            let q3Score = 0;
+            const q3a = parseFloat(document.getElementById('q3a').value);
+            const q3b = parseFloat(document.getElementById('q3b').value);
+            const q3c = document.getElementById('q3c').value;
+            if (q3a === 20) q3Score += 2;
+            if (q3b === 60) q3Score += 2;
+            if (checkKeywords(q3c, ['energy', 'current', 'electricity', 'heat', 'melt', 'bonds'])) q3Score += 2;
+            totalPoints += q3Score;
+            feedbackArr.push({ id: 'q3', score: q3Score, max: 6, msg: "Calculation: 540g / 27 = 20 mol. Electrons = 20 * 3 = 60 mol." });
+
+            // Q4 MARKING
+            let q4Score = 0;
+            const q4a = parseFloat(document.getElementById('q4a').value);
+            const q4b = parseFloat(document.getElementById('q4b').value);
+            if (q4a === 29.45) q4Score += 3;
+            if (q4b >= 0.058 && q4b <= 0.06) q4Score += 3;
+            totalPoints += q4Score;
+            feedbackArr.push({ id: 'q4', score: q4Score, max: 6, msg: "Mean titre must use 29.50 and 29.40 only. Check stoichiometry (1:2 ratio)." });
+
+            // Q5 MARKING
+            const q5Val = document.getElementById('q5').value;
+            const q5Keys = [['coke', 'carbon'], ['carbon monoxide', 'co'], ['fe2o3', 'oxide', 'haematite'], 'limestone', ['slag', 'silicate'], ['impurit', 'sand', 'silica']];
+            let q5Score = Math.min(6, checkKeywords(q5Val, q5Keys));
+            totalPoints += q5Score;
+            feedbackArr.push({ id: 'q5', score: q5Score, max: 6, msg: "Ensure you mention carbon monoxide as the reducing agent." });
+
+            // FINAL CALC
+            const percent = Math.round((totalPoints / TOTAL_MARKS) * 100);
+            const grade = getGrade(percent);
+
+            // UPDATE UI
+            document.getElementById('res-score').textContent = `${totalPoints}/${TOTAL_MARKS}`;
+            document.getElementById('res-percent').textContent = `${percent}%`;
+            document.getElementById('res-grade').textContent = grade;
+
+            let sumHTML = `<h3 class="text-blue-400 font-bold text-xl mb-4 border-b border-slate-700 pb-2">Examiner Report</h3>`;
+            feedbackArr.forEach(item => {
+                const fbBox = document.getElementById(`feedback-${item.id}`);
+                fbBox.innerHTML = `<strong>Result: ${item.score}/${item.max}</strong> - ${item.msg}`;
+                fbBox.className = "mt-4 p-4 rounded-lg text-sm bg-blue-50 border-l-4 border-blue-400 text-blue-900 feedback-visible";
+                sumHTML += `<div class="mb-4"><span class="text-slate-400 font-bold mr-2 uppercase text-xs">${item.id}:</span> <span class="${item.score > 3 ? 'text-emerald-400' : 'text-orange-400'} font-bold">${item.score}/${item.max}</span><p class="text-slate-300 mt-1">${item.msg}</p></div>`;
+            });
+            document.getElementById('examiner-summary').innerHTML = sumHTML;
+
+            resultsCard.classList.remove('hidden');
+            resultsCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        submitBtn.addEventListener('click', () => {
+            handleSubmission();
+        });
+
+        window.onload = startTimer;
+    </script>
+</body>
+</html>
